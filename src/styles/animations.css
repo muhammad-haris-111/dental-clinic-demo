@@ -1,0 +1,381 @@
+/* ==========================================================================
+   Animation System — Scroll, Hover, Text, Continuous, Loading & Layout
+   ========================================================================== */
+
+/* 1. Scroll Reveal Variants */
+[data-reveal] {
+  opacity: 0;
+  transition: opacity 0.75s var(--ease), transform 0.75s var(--ease), clip-path 0.85s var(--ease);
+  will-change: opacity, transform;
+}
+
+[data-reveal='fade-up'],
+[data-reveal=''] {
+  transform: translateY(28px);
+}
+
+[data-reveal='slide-left'] {
+  transform: translateX(-42px);
+}
+
+[data-reveal='slide-right'] {
+  transform: translateX(42px);
+}
+
+[data-reveal='zoom-in'] {
+  transform: scale(0.92);
+}
+
+[data-reveal='mask-reveal'] {
+  opacity: 0;
+  clip-path: inset(0 0 85% 0);
+  transform: translateY(14px);
+}
+
+[data-reveal].is-visible,
+[data-reveal].is-visible [data-reveal] {
+  opacity: 1;
+  transform: translate3d(0, 0, 0) scale(1);
+  clip-path: inset(0 0 0 0);
+}
+
+/* 2. Hover & Click Effects */
+.anim-grow {
+  transition: transform 0.35s var(--ease), box-shadow 0.35s var(--ease);
+}
+
+.anim-grow:hover {
+  transform: scale(1.03);
+}
+
+.anim-underline {
+  position: relative;
+}
+
+.anim-underline::after {
+  content: '';
+  position: absolute;
+  left: 0;
+  bottom: -2px;
+  width: 100%;
+  height: 1.5px;
+  background: var(--signal);
+  transform: scaleX(0);
+  transform-origin: right center;
+  transition: transform 0.32s var(--ease);
+}
+
+.anim-underline:hover::after,
+.anim-underline:focus-visible::after {
+  transform: scaleX(1);
+  transform-origin: left center;
+}
+
+.anim-glow {
+  transition: box-shadow 0.35s var(--ease), border-color 0.35s var(--ease), transform 0.3s var(--ease);
+}
+
+.anim-glow:hover {
+  box-shadow: 0 0 0 1px rgba(184, 147, 90, 0.55), 0 0 28px rgba(184, 147, 90, 0.36);
+}
+
+/* Button Click Ripple Wave */
+.btn {
+  position: relative;
+  overflow: hidden;
+}
+
+.ripple-wave {
+  position: absolute;
+  border-radius: 50%;
+  background: rgba(255, 255, 255, 0.42);
+  transform: scale(0);
+  pointer-events: none;
+  animation: rippleWave 0.65s cubic-bezier(0.2, 0.8, 0.3, 1) forwards;
+}
+
+@keyframes rippleWave {
+  to {
+    transform: scale(4);
+    opacity: 0;
+  }
+}
+
+/* 3. Text Animations */
+.text-gradient-flow {
+  background: linear-gradient(
+    110deg,
+    #f5efe6 0%,
+    #d4c5b2 25%,
+    #b8935a 50%,
+    #f5efe6 75%,
+    #d4c5b2 100%
+  );
+  background-size: 240% auto;
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+  animation: gradientTextFlow 6s linear infinite;
+}
+
+@keyframes gradientTextFlow {
+  0% {
+    background-position: 0% center;
+  }
+  100% {
+    background-position: 240% center;
+  }
+}
+
+/* Marquee Ticker */
+.marquee-strip {
+  background: var(--ink-soft);
+  border-bottom: 1px solid var(--ink-line);
+  overflow: hidden;
+  padding: 15px 0;
+  position: relative;
+}
+
+.marquee-track {
+  display: flex;
+  width: max-content;
+  animation: marqueeScroll 32s linear infinite;
+}
+
+.marquee-strip:hover .marquee-track {
+  animation-play-state: paused;
+}
+
+.marquee-group {
+  display: flex;
+  align-items: center;
+  gap: 34px;
+  padding-right: 34px;
+}
+
+.marquee-item {
+  font-family: var(--font-mono);
+  font-size: 11.5px;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: rgba(245, 239, 230, 0.76);
+  display: inline-flex;
+  align-items: center;
+  gap: 34px;
+  white-space: nowrap;
+}
+
+.marquee-item::after {
+  content: '✦';
+  color: var(--signal);
+  font-size: 10px;
+}
+
+@keyframes marqueeScroll {
+  from {
+    transform: translateX(0);
+  }
+  to {
+    transform: translateX(-50%);
+  }
+}
+
+/* 4. Continuous Ambient Animations */
+.anim-float {
+  animation: floatSlow 4.8s ease-in-out infinite;
+}
+
+@keyframes floatSlow {
+  0%,
+  100% {
+    transform: translateY(0px);
+  }
+  50% {
+    transform: translateY(-9px);
+  }
+}
+
+.aurora-bg {
+  position: relative;
+  overflow-x: clip;
+}
+
+.aurora-bg::after {
+  content: '';
+  position: absolute;
+  inset: -12%;
+  background:
+    radial-gradient(circle at 18% 30%, rgba(31, 74, 54, 0.28), transparent 58%),
+    radial-gradient(circle at 82% 70%, rgba(184, 147, 90, 0.14), transparent 60%),
+    radial-gradient(circle at 52% 15%, rgba(207, 224, 210, 0.06), transparent 55%);
+  pointer-events: none;
+  z-index: 0;
+  animation: auroraShift 20s ease-in-out infinite alternate;
+  will-change: transform;
+}
+
+@keyframes auroraShift {
+  0% {
+    transform: translate3d(-3%, -2%, 0) scale(1);
+  }
+  100% {
+    transform: translate3d(4%, 3%, 0) scale(1.06);
+  }
+}
+
+.anim-pulse-ring {
+  position: relative;
+}
+
+.anim-pulse-ring::before {
+  content: '';
+  position: absolute;
+  inset: -4px;
+  border-radius: inherit;
+  border: 1.5px solid rgba(184, 147, 90, 0.65);
+  animation: pulseBreath 2.3s ease-out infinite;
+  pointer-events: none;
+}
+
+@keyframes pulseBreath {
+  0% {
+    transform: scale(0.95);
+    opacity: 0.85;
+  }
+  70% {
+    transform: scale(1.26);
+    opacity: 0;
+  }
+  100% {
+    transform: scale(1.26);
+    opacity: 0;
+  }
+}
+
+.wave-layer-1 {
+  animation: waveDrift 9s ease-in-out infinite alternate;
+}
+
+.wave-layer-2 {
+  animation: waveDrift 13s ease-in-out infinite alternate-reverse;
+}
+
+@keyframes waveDrift {
+  0% {
+    transform: translateX(-2%) translateY(0px);
+  }
+  100% {
+    transform: translateX(2%) translateY(4px);
+  }
+}
+
+/* 5. Skeleton Shimmer & Page Transition */
+.shimmer-box {
+  position: relative;
+  overflow: hidden;
+  background: linear-gradient(
+    90deg,
+    rgba(16, 32, 26, 0.08) 25%,
+    rgba(184, 147, 90, 0.16) 50%,
+    rgba(16, 32, 26, 0.08) 75%
+  );
+  background-size: 200% 100%;
+  animation: shimmerSweep 1.5s infinite linear;
+}
+
+@keyframes shimmerSweep {
+  from {
+    background-position: 200% 0;
+  }
+  to {
+    background-position: -200% 0;
+  }
+}
+
+.page-fade-in {
+  animation: pageFadeIn 0.55s var(--ease) both;
+}
+
+@keyframes pageFadeIn {
+  from {
+    opacity: 0;
+    transform: translateY(8px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* 6. Accordion & Modal Spring */
+.accordion-body {
+  display: grid;
+  grid-template-rows: 0fr;
+  opacity: 0;
+  transition: grid-template-rows 0.36s var(--ease), opacity 0.3s var(--ease);
+}
+
+.accordion-body[data-open='true'] {
+  grid-template-rows: 1fr;
+  opacity: 1;
+}
+
+.accordion-inner {
+  overflow: hidden;
+}
+
+.modal-backdrop {
+  animation: modalFadeIn 0.28s var(--ease) both;
+}
+
+.modal-dialog {
+  animation: modalZoomIn 0.34s var(--ease) both;
+}
+
+@keyframes modalFadeIn {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+@keyframes modalZoomIn {
+  from {
+    opacity: 0;
+    transform: scale(0.92) translateY(12px);
+  }
+  to {
+    opacity: 1;
+    transform: scale(1) translateY(0);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .text-gradient-flow {
+    background: none;
+    color: var(--hero-accent);
+    animation: none;
+  }
+
+  .marquee-track,
+  .anim-float,
+  .aurora-bg::after,
+  .anim-pulse-ring::before,
+  .wave-layer-1,
+  .wave-layer-2,
+  .shimmer-box,
+  .page-fade-in,
+  .modal-backdrop,
+  .modal-dialog {
+    animation: none !important;
+  }
+
+  [data-reveal],
+  [data-reveal='mask-reveal'] {
+    opacity: 1 !important;
+    clip-path: none !important;
+    transform: none !important;
+  }
+}

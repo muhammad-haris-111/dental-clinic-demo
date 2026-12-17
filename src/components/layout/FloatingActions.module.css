@@ -1,0 +1,56 @@
+.fabs {
+  position: fixed;
+  right: 22px;
+  bottom: 22px;
+  z-index: 90;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.fab {
+  width: 48px;
+  height: 48px;
+  border-radius: 50%;
+  display: grid;
+  place-items: center;
+  box-shadow: 0 14px 28px -10px rgba(14, 23, 18, 0.55);
+  transition: transform 0.25s var(--ease), background-color 0.25s var(--ease), color 0.25s var(--ease);
+}
+
+.fab:hover {
+  transform: translateY(-3px);
+}
+
+.whatsapp {
+  background: var(--signal);
+  color: var(--ink);
+  border: 1px solid rgba(255, 255, 255, 0.2);
+}
+
+.whatsapp:hover {
+  background: #25D366;
+  color: #062111;
+}
+
+.call {
+  background: var(--ink);
+  color: var(--porcelain);
+  border: 1px solid var(--ink-line);
+}
+
+.call:hover {
+  background: var(--jade);
+}
+
+@media (max-width: 640px) {
+  .fabs {
+    right: 16px;
+    bottom: 16px;
+  }
+
+  .fab {
+    width: 44px;
+    height: 44px;
+  }
+}

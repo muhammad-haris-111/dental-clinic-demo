@@ -1,0 +1,978 @@
+/* Hero Section */
+.hero {
+  position: relative;
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-end;
+  padding-top: 120px;
+  padding-bottom: clamp(90px, 12vw, 175px);
+  background: var(--ink);
+  color: var(--porcelain);
+  overflow: hidden;
+}
+
+.heroMedia {
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+}
+
+.heroImg {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center 40%;
+  filter: saturate(0.86) brightness(0.75);
+}
+
+.heroScrim {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(
+    180deg,
+    rgba(14, 23, 18, 0.62) 0%,
+    rgba(14, 23, 18, 0.34) 38%,
+    rgba(14, 23, 18, 0.9) 100%
+  );
+}
+
+.heroGrain {
+  position: absolute;
+  inset: 0;
+  background-image: radial-gradient(rgba(238, 240, 232, 0.035) 1px, transparent 1px);
+  background-size: 4px 4px;
+  pointer-events: none;
+}
+
+.heroContent {
+  position: relative;
+  z-index: 2;
+}
+
+.heroTitle {
+  margin-top: 18px;
+  font-size: clamp(42px, 6.6vw, 92px);
+  line-height: 1.03;
+  letter-spacing: -0.015em;
+  max-width: 15ch;
+  color: var(--porcelain);
+}
+
+.heroAccent {
+  font-style: italic;
+  font-weight: 400;
+  color: var(--hero-accent);
+}
+
+.heroSub {
+  margin: 26px 0 34px;
+  max-width: 54ch;
+  font-size: clamp(15px, 1.6vw, 18px);
+  color: rgba(238, 240, 232, 0.78);
+  border-left: 2px solid var(--signal);
+  padding-left: 20px;
+}
+
+.heroCtas {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 14px;
+}
+
+.heroCurve {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: -1px;
+  height: clamp(72px, 9.5vw, 160px);
+  z-index: 3;
+  pointer-events: none;
+}
+
+.heroCurve svg {
+  width: 100%;
+  height: 100%;
+  display: block;
+}
+
+/* Stats Strip */
+.statsStrip {
+  background: var(--ink);
+  color: var(--porcelain);
+  border-top: 1px solid var(--ink-line);
+  border-bottom: 1px solid var(--ink-line);
+}
+
+.statsGrid {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+}
+
+.statItem {
+  padding: 28px 20px;
+  border-right: 1px solid var(--ink-line);
+}
+
+.statItem:last-child {
+  border-right: none;
+}
+
+.statValue {
+  display: block;
+  font-family: var(--font-serif);
+  font-size: clamp(26px, 3vw, 38px);
+  font-weight: 600;
+  color: var(--signal);
+  line-height: 1.1;
+}
+
+.statLabel {
+  display: block;
+  margin-top: 6px;
+  font-family: var(--font-mono);
+  font-size: 11px;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: rgba(245, 239, 230, 0.7);
+}
+
+/* Shared Section Rhythm */
+.sectionLight {
+  background: var(--porcelain-dim);
+  padding: clamp(64px, 8vw, 112px) 0;
+  overflow-x: clip;
+}
+
+.sectionSoft {
+  background: var(--porcelain);
+  padding: clamp(64px, 8vw, 112px) 0;
+  overflow-x: clip;
+}
+
+.sectionDark {
+  background: var(--ink);
+  color: var(--porcelain);
+  padding: clamp(64px, 8vw, 112px) 0;
+  position: relative;
+  overflow: hidden;
+  overflow-x: clip;
+}
+
+.sectionHeader {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-end;
+  gap: 24px;
+  margin-bottom: clamp(32px, 4vw, 52px);
+  flex-wrap: wrap;
+}
+
+.sectionHeading {
+  margin-top: 14px;
+  font-size: clamp(30px, 4vw, 52px);
+  line-height: 1.06;
+  max-width: 19ch;
+}
+
+/* Welcome Collage */
+.welcomeGrid {
+  display: grid;
+  grid-template-columns: 1fr 1.2fr;
+  gap: clamp(28px, 4vw, 60px);
+  align-items: center;
+}
+
+.welcomeLead {
+  margin: 20px 0 30px;
+  font-size: 16.5px;
+  color: var(--text-dim);
+  max-width: 48ch;
+}
+
+.welcomeGallery {
+  display: grid;
+  grid-template-columns: 1.35fr 0.9fr;
+  gap: 14px;
+}
+
+.gMain,
+.gCell {
+  border-radius: 18px;
+  overflow: hidden;
+  border: 1px solid rgba(14, 23, 18, 0.08);
+  box-shadow: var(--shadow-card);
+  background: var(--paper);
+}
+
+.gMain {
+  aspect-ratio: 4 / 5;
+}
+
+.gSide {
+  display: grid;
+  grid-template-rows: 1fr 1fr;
+  gap: 14px;
+}
+
+.gCell {
+  height: 100%;
+  min-height: 160px;
+}
+
+.gMain img,
+.gCell img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: transform 0.6s var(--ease);
+}
+
+.gMain:hover img,
+.gCell:hover img {
+  transform: scale(1.03);
+}
+
+/* Approach Cases */
+.approachGrid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 24px;
+}
+
+.approachCard {
+  background: var(--paper);
+  border: 1px solid rgba(14, 23, 18, 0.08);
+  border-radius: 20px;
+  overflow: hidden;
+  box-shadow: var(--shadow-card);
+  display: flex;
+  flex-direction: column;
+  transition: transform 0.35s var(--ease);
+}
+
+.approachCard:hover {
+  transform: translateY(-6px);
+}
+
+.approachMedia {
+  position: relative;
+  aspect-ratio: 4 / 3;
+  overflow: hidden;
+  background: var(--ink);
+}
+
+.approachMedia img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.caseCode {
+  position: absolute;
+  top: 14px;
+  left: 14px;
+  padding: 5px 11px;
+  border-radius: 999px;
+  background: rgba(14, 23, 18, 0.86);
+  border: 1px solid rgba(184, 147, 90, 0.45);
+  color: var(--signal);
+  font-family: var(--font-mono);
+  font-size: 11px;
+  letter-spacing: 0.08em;
+}
+
+.approachBody {
+  padding: 24px;
+}
+
+.approachBody h3 {
+  font-size: 23px;
+  color: var(--ink);
+  margin-bottom: 10px;
+}
+
+.approachBody p {
+  margin: 0;
+  font-size: 14.5px;
+  color: var(--text-dim);
+}
+
+/* Founders / Lead Clinician Swap */
+.foundersGrid {
+  display: grid;
+  grid-template-columns: 1.05fr 1fr;
+  gap: clamp(32px, 5vw, 72px);
+  align-items: center;
+}
+
+.aboutVisual {
+  position: relative;
+  padding-bottom: 44px;
+  padding-right: 40px;
+  cursor: pointer;
+}
+
+.aboutFrameMain,
+.aboutFrameSmall {
+  border-radius: 22px;
+  overflow: hidden;
+  border: 4px solid var(--paper);
+  box-shadow: var(--shadow);
+  transition: transform 0.6s var(--ease), z-index 0s, box-shadow 0.6s var(--ease);
+}
+
+.aboutFrameMain {
+  aspect-ratio: 4 / 4.4;
+  position: relative;
+  z-index: 2;
+}
+
+.aboutFrameSmall {
+  position: absolute;
+  right: 0;
+  bottom: 0;
+  width: 52%;
+  aspect-ratio: 4 / 3;
+  z-index: 3;
+}
+
+.aboutFrameMain img,
+.aboutFrameSmall img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.swapped .aboutFrameMain {
+  transform: translate(26px, 20px) scale(0.92);
+  z-index: 1;
+}
+
+.swapped .aboutFrameSmall {
+  transform: translate(-34px, -36px) scale(1.12);
+  z-index: 4;
+}
+
+.aboutBadge {
+  position: absolute;
+  top: 20px;
+  left: -14px;
+  z-index: 5;
+  background: var(--signal);
+  color: var(--ink);
+  padding: 12px 16px;
+  border-radius: 12px;
+  box-shadow: 0 18px 34px -12px rgba(14, 23, 18, 0.5);
+  display: flex;
+  flex-direction: column;
+}
+
+.aboutBadge span {
+  font-family: var(--font-mono);
+  font-size: 10px;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  font-weight: 600;
+}
+
+.aboutBadge strong {
+  font-family: var(--font-serif);
+  font-size: 18px;
+}
+
+.swapHint {
+  margin-top: 12px;
+  font-family: var(--font-mono);
+  font-size: 11px;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--jade);
+}
+
+.foundersSub {
+  margin-top: 8px;
+  font-family: var(--font-mono);
+  font-size: 12.5px;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--jade);
+}
+
+.foundersBio {
+  margin: 20px 0 28px;
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+  font-size: 15.5px;
+  color: var(--text-dim);
+}
+
+.foundersBio p {
+  margin: 0;
+}
+
+.foundersActions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+}
+
+/* Services Grid */
+.servicesGrid {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 20px;
+}
+
+.serviceCard {
+  background: var(--paper);
+  border-radius: 22px;
+  border: 1px solid rgba(14, 23, 18, 0.06);
+  box-shadow: var(--shadow-card);
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+  transition: transform 0.35s var(--ease), box-shadow 0.35s var(--ease);
+}
+
+.serviceCard:hover {
+  transform: translateY(-8px);
+}
+
+.serviceMedia {
+  position: relative;
+  aspect-ratio: 16 / 11;
+  overflow: hidden;
+  background: var(--ink);
+}
+
+.serviceMedia img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: transform 0.55s var(--ease);
+}
+
+.serviceCard:hover .serviceMedia img {
+  transform: scale(1.05);
+}
+
+.servicePills {
+  position: absolute;
+  top: 12px;
+  left: 12px;
+  right: 12px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.pillNum,
+.pillCat {
+  padding: 4px 10px;
+  border-radius: 999px;
+  font-family: var(--font-mono);
+  font-size: 10.5px;
+  letter-spacing: 0.08em;
+}
+
+.pillNum {
+  background: rgba(14, 23, 18, 0.85);
+  color: var(--porcelain);
+}
+
+.pillCat {
+  background: rgba(249, 245, 240, 0.92);
+  color: var(--jade-dark);
+  font-weight: 600;
+}
+
+.serviceBody {
+  padding: 20px 20px 22px;
+  display: flex;
+  flex-direction: column;
+  flex: 1;
+}
+
+.serviceTitle {
+  font-family: var(--font-serif);
+  font-size: 20px;
+  font-weight: 600;
+  color: var(--ink);
+  line-height: 1.2;
+}
+
+.serviceTitle:hover {
+  color: var(--jade);
+}
+
+.serviceSummary {
+  margin: 10px 0 18px;
+  font-size: 13.5px;
+  color: var(--text-dim);
+  flex: 1;
+}
+
+.serviceCta {
+  align-self: flex-start;
+  padding: 9px 16px;
+  border-radius: 999px;
+  background: var(--ink);
+  color: var(--porcelain);
+  font-family: var(--font-mono);
+  font-size: 10.5px;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  transition: background-color 0.25s var(--ease), color 0.25s var(--ease);
+}
+
+.serviceCta:hover {
+  background: var(--signal);
+  color: var(--ink);
+}
+
+/* Carousels (Doctors & Technology) */
+.doctorsGlow::before {
+  content: '';
+  position: absolute;
+  top: -120px;
+  right: -100px;
+  width: 460px;
+  height: 460px;
+  background: radial-gradient(circle, rgba(184, 147, 90, 0.14), transparent 65%);
+  pointer-events: none;
+}
+
+.carouselControls {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.arrowBtn {
+  width: 42px;
+  height: 42px;
+  border-radius: 50%;
+  border: 1px solid rgba(184, 147, 90, 0.5);
+  background: transparent;
+  color: var(--signal);
+  display: grid;
+  place-items: center;
+  transition: background-color 0.2s var(--ease), color 0.2s var(--ease);
+}
+
+.arrowBtn:hover:not(:disabled) {
+  background: var(--signal);
+  color: var(--ink);
+}
+
+.arrowBtn:disabled {
+  opacity: 0.35;
+  cursor: not-allowed;
+}
+
+.arrowBtnLight {
+  border-color: var(--line);
+  color: var(--ink);
+}
+
+.arrowBtnLight:hover:not(:disabled) {
+  background: var(--ink);
+  color: var(--porcelain);
+}
+
+.carouselViewport {
+  overflow: hidden;
+}
+
+.carouselTrack {
+  display: flex;
+  gap: 20px;
+  transition: transform 0.5s var(--ease);
+}
+
+.docCard {
+  flex: 0 0 calc((100% - 60px) / 4);
+  position: relative;
+  aspect-ratio: 3 / 4;
+  border-radius: 18px;
+  overflow: hidden;
+  background: #14221a;
+  box-shadow: var(--shadow-portrait);
+  border: 1px solid var(--ink-line);
+}
+
+.docCard img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: transform 0.6s var(--ease);
+}
+
+.docCard:hover img {
+  transform: scale(1.04);
+}
+
+.docScrim {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(
+    180deg,
+    rgba(14, 23, 18, 0.1) 0%,
+    rgba(14, 23, 18, 0.45) 55%,
+    rgba(14, 23, 18, 0.94) 100%
+  );
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-end;
+  padding: 22px;
+}
+
+.docRole {
+  font-family: var(--font-mono);
+  font-size: 10.5px;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--signal);
+}
+
+.docName {
+  margin-top: 6px;
+  font-size: 22px;
+  color: var(--porcelain);
+}
+
+.docBio {
+  margin-top: 8px;
+  font-size: 13px;
+  color: rgba(245, 239, 230, 0.8);
+  max-height: 0;
+  opacity: 0;
+  overflow: hidden;
+  transition: max-height 0.4s var(--ease), opacity 0.4s var(--ease);
+}
+
+.docCard:hover .docBio,
+.docCard:focus-within .docBio {
+  max-height: 120px;
+  opacity: 1;
+}
+
+.placeholderTag {
+  position: absolute;
+  top: 12px;
+  right: 12px;
+  padding: 4px 9px;
+  border-radius: 999px;
+  background: rgba(14, 23, 18, 0.85);
+  border: 1px solid rgba(184, 147, 90, 0.4);
+  font-family: var(--font-mono);
+  font-size: 9.5px;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--signal);
+}
+
+.techTrack {
+  display: flex;
+  gap: 14px;
+  transition: transform 0.5s var(--ease);
+}
+
+.techCard {
+  flex: 0 0 calc((100% - 42px) / 4);
+  background: var(--surface-white);
+  border: 1px solid rgba(14, 23, 18, 0.07);
+  border-radius: 6px;
+  padding: 22px 22px 26px;
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+
+.techTop {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.techBadge {
+  width: 40px;
+  height: 40px;
+  border-radius: 50%;
+  background: var(--porcelain);
+  color: var(--jade);
+  display: grid;
+  place-items: center;
+}
+
+.techCat {
+  font-family: var(--font-mono);
+  font-size: 10.5px;
+  letter-spacing: 0.1em;
+  color: var(--text-dim);
+}
+
+.techImg {
+  width: 100%;
+  aspect-ratio: 16 / 10;
+  object-fit: cover;
+  border-radius: 14px;
+  overflow: hidden;
+}
+
+.techCard h3 {
+  font-size: 19px;
+  color: var(--ink);
+}
+
+.techCard p {
+  margin: 0;
+  font-size: 13.5px;
+  color: var(--text-dim);
+}
+
+.dots {
+  margin-top: 26px;
+  display: flex;
+  justify-content: center;
+  gap: 8px;
+}
+
+.dot {
+  width: 8px;
+  height: 8px;
+  border-radius: 999px;
+  border: none;
+  padding: 0;
+  background: rgba(184, 147, 90, 0.3);
+  transition: width 0.25s var(--ease), background-color 0.25s var(--ease);
+}
+
+.dotActive {
+  width: 24px;
+  background: var(--signal);
+}
+
+/* Emergency Section */
+.emergencyGrid {
+  display: grid;
+  grid-template-columns: 1fr 1.15fr;
+  gap: clamp(32px, 5vw, 64px);
+  align-items: center;
+}
+
+.emergencyLead {
+  margin: 18px 0 28px;
+  color: rgba(245, 239, 230, 0.76);
+  max-width: 46ch;
+}
+
+.symptomGrid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  border-top: 1px solid var(--ink-line);
+  border-left: 1px solid var(--ink-line);
+}
+
+.symptomItem {
+  padding: 20px 18px;
+  border-right: 1px solid var(--ink-line);
+  border-bottom: 1px solid var(--ink-line);
+  display: flex;
+  align-items: flex-start;
+  gap: 12px;
+  font-size: 14.5px;
+  color: var(--porcelain);
+}
+
+.symptomIcon {
+  color: var(--signal);
+  flex-shrink: 0;
+  margin-top: 2px;
+}
+
+/* Responsive Breakpoints */
+@media (max-width: 1100px) {
+  .servicesGrid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+
+  .docCard {
+    flex: 0 0 calc((100% - 20px) / 2);
+  }
+
+  .techCard {
+    flex: 0 0 calc((100% - 14px) / 2);
+  }
+}
+
+@media (max-width: 900px) {
+  .statsGrid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+
+  .statItem:nth-child(2n) {
+    border-right: none;
+  }
+
+  .statItem:nth-child(-n + 2) {
+    border-bottom: 1px solid var(--ink-line);
+  }
+
+  .welcomeGrid,
+  .foundersGrid,
+  .emergencyGrid,
+  .approachGrid {
+    grid-template-columns: 1fr;
+  }
+}
+
+@media (max-width: 640px) {
+  .heroSub {
+    border-left: none;
+    padding-left: 0;
+  }
+
+  .heroCtas {
+    flex-direction: column;
+  }
+
+  .heroCtas > a {
+    width: 100%;
+  }
+
+  /* Keep stats 2x2 (2 top, 2 below) on mobile */
+  .statsGrid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+
+  .statItem {
+    padding: 20px 14px;
+  }
+
+  .statValue {
+    font-size: clamp(20px, 5.2vw, 26px);
+  }
+
+  .servicesGrid,
+  .symptomGrid {
+    grid-template-columns: 1fr;
+  }
+
+  /* 01 · THE STUDIO: 1 big image on top + 2 small images side-by-side below */
+  .welcomeGallery {
+    grid-template-columns: 1fr;
+    gap: 12px;
+  }
+
+  .gMain {
+    aspect-ratio: 4 / 3;
+    border-radius: 18px;
+  }
+
+  .gSide {
+    grid-template-rows: auto;
+    grid-template-columns: 1fr 1fr;
+    gap: 12px;
+  }
+
+  .gCell {
+    min-height: 0;
+    aspect-ratio: 4 / 3;
+    border-radius: 16px;
+  }
+
+  /* 02 · CLINICAL APPROACH: compact rounded inset images */
+  .approachCard {
+    border-radius: 22px;
+  }
+
+  .approachMedia {
+    margin: 14px auto 0;
+    width: calc(100% - 28px);
+    max-width: 290px;
+    aspect-ratio: 16 / 10;
+    border-radius: 18px;
+    border: 1px solid rgba(14, 23, 18, 0.08);
+  }
+
+  .caseCode {
+    top: 10px;
+    left: 10px;
+    font-size: 10px;
+    padding: 4px 10px;
+  }
+
+  .approachBody {
+    padding: 18px 20px 22px;
+  }
+
+  .approachBody h3 {
+    font-size: 20px;
+  }
+
+  /* 03 · LEAD CLINICIAN: compact centered rounded frames */
+  .aboutVisual {
+    max-width: 300px;
+    margin: 0 auto;
+    padding-right: 16px;
+    padding-bottom: 22px;
+  }
+
+  .aboutFrameMain {
+    aspect-ratio: 4 / 3.6;
+    border-radius: 20px;
+  }
+
+  .aboutFrameSmall {
+    border-radius: 16px;
+  }
+
+  .aboutBadge {
+    left: 10px;
+    top: 12px;
+    padding: 9px 12px;
+  }
+
+  /* 04 · TREATMENTS: compact rounded inset service images */
+  .serviceCard {
+    border-radius: 22px;
+  }
+
+  .serviceMedia {
+    margin: 14px auto 0;
+    width: calc(100% - 28px);
+    max-width: 290px;
+    aspect-ratio: 16 / 10;
+    border-radius: 18px;
+    border: 1px solid rgba(14, 23, 18, 0.08);
+  }
+
+  .serviceBody {
+    padding: 16px 20px 22px;
+  }
+
+  /* 05 · DOCTORS & 06 · TECHNOLOGY: compact rounded centered carousel cards */
+  .carouselViewport {
+    max-width: 300px;
+    margin: 0 auto;
+  }
+
+  .docCard {
+    flex: 0 0 100%;
+    aspect-ratio: 4 / 4.2;
+    border-radius: 20px;
+  }
+
+  .techCard {
+    flex: 0 0 100%;
+    border-radius: 20px;
+    padding: 18px;
+  }
+
+  .techImg {
+    border-radius: 16px;
+  }
+}

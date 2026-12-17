@@ -1,0 +1,129 @@
+.outer {
+  background: var(--ink);
+  color: var(--porcelain);
+  position: relative;
+  min-height: 210vh;
+  border-top: 1px solid var(--ink-line);
+  border-bottom: 1px solid var(--ink-line);
+  overflow-x: clip;
+}
+
+.sticky {
+  position: sticky;
+  top: 0;
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  overflow: hidden;
+  padding: 96px 0 60px;
+  z-index: 2;
+}
+
+.headerRow {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-end;
+  gap: 20px;
+  flex-wrap: wrap;
+  margin-bottom: 34px;
+}
+
+.heading {
+  margin-top: 12px;
+  font-size: clamp(28px, 3.8vw, 48px);
+  max-width: 20ch;
+}
+
+.trackWrap {
+  overflow: hidden;
+}
+
+.track {
+  display: flex;
+  gap: 20px;
+  will-change: transform;
+}
+
+.card {
+  flex: 0 0 clamp(290px, 32vw, 410px);
+  background: var(--ink-soft);
+  border: 1px solid var(--ink-line);
+  border-radius: 20px;
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+}
+
+.media {
+  aspect-ratio: 16 / 10;
+  overflow: hidden;
+}
+
+.media img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.body {
+  padding: 22px;
+}
+
+.meta {
+  display: flex;
+  justify-content: space-between;
+  font-family: var(--font-mono);
+  font-size: 11px;
+  color: var(--signal);
+  letter-spacing: 0.1em;
+}
+
+.body h3 {
+  margin-top: 10px;
+  font-size: 21px;
+  color: var(--porcelain);
+}
+
+.body p {
+  margin: 10px 0 0;
+  font-size: 13.5px;
+  color: rgba(245, 239, 230, 0.74);
+}
+
+@media (max-width: 900px) {
+  .outer {
+    min-height: auto;
+  }
+
+  .sticky {
+    position: static;
+    min-height: auto;
+    padding: 64px 0;
+  }
+
+  .trackWrap {
+    overflow: visible;
+  }
+
+  .track {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 16px;
+    transform: none !important;
+  }
+
+  .card {
+    flex: none;
+    width: 100%;
+    border-radius: 22px;
+  }
+
+  .media {
+    margin: 14px auto 0;
+    width: calc(100% - 28px);
+    max-width: 290px;
+    border-radius: 18px;
+    border: 1px solid var(--ink-line);
+  }
+}

@@ -1,0 +1,39 @@
+:root {
+  /* Dark / Ink Surfaces */
+  --ink: #0E1712;
+  --ink-soft: #16241C;
+  --ink-line: rgba(238, 240, 232, 0.14);
+  --nav-bg: rgba(14, 23, 18, 0.94);
+
+  /* Light / Porcelain Surfaces */
+  --porcelain: #F5EFE6;
+  --porcelain-dim: #E8DFD3;
+  --paper: #F9F5F0;
+  --surface-white: #FFFFFF;
+
+  /* Brand Accents */
+  --jade: #1F4A36;
+  --jade-dark: #163527;
+  --jade-tint: #CFE0D2;
+  --signal: #B8935A;
+  --signal-dark: #96733F;
+  --gold: #B8935A;
+  --hero-accent: #D4C5B2;
+
+  /* Text & Hairlines */
+  --text: #10201A;
+  --text-dim: #4A5C51;
+  --text-on-dark: rgba(245, 239, 230, 0.78);
+  --line: rgba(14, 23, 18, 0.13);
+
+  /* Elevation & Motion */
+  --shadow: 0 30px 60px -25px rgba(14, 23, 18, 0.35);
+  --shadow-card: 0 1px 0 rgba(255, 255, 255, 0.4) inset, 0 24px 50px -30px rgba(14, 23, 18, 0.35);
+  --shadow-portrait: 0 16px 40px -22px rgba(14, 23, 18, 0.45);
+  --ease: cubic-bezier(0.16, 0.84, 0.44, 1);
+
+  /* Typography */
+  --font-serif: 'Fraunces', Georgia, serif;
+  --font-sans: 'Inter', system-ui, -apple-system, sans-serif;
+  --font-mono: 'IBM Plex Mono', ui-monospace, monospace;
+}
